@@ -45,7 +45,7 @@ Now divide $p$ by $1 - p$:
 
 $$\text{Odds} = \frac{\frac{1}{1 + e^{-z}}}{\frac{e^{-z}}{1 + e^{-z}}} = \frac{1}{e^{-z}} = e^z$$
 
-### Log-odds
+### From Odds to Log-odds
 
 Taking the natural log ($\ln$) of both sides isolates $z$:
 
@@ -120,7 +120,7 @@ Log loss ensures a **smooth, convex loss curve** with a single global minimum, a
 
 ## Strengths & Limitations
 
-- **Strengths:** Highly interpretable coefficients, outputs well-calibrated probabilities, computationally efficient, easy to [[Regularization|regularize]] ($L_1$ Lasso or $L_2$ Ridge) to prevent overfitting.
+- **Strengths:** Highly interpretable coefficients, outputs [[Probability Calibration|well-calibrated probabilities]], computationally efficient, easy to [[Regularization|regularize]] ($L_1$ Lasso or $L_2$ Ridge) to prevent overfitting.
 - **Limitations:** Assumes linear decision boundaries in feature space; struggles with non-linear relationships without manual feature engineering or kernel methods; vulnerable to multicollinearity and complete separation.
 
 # Other References

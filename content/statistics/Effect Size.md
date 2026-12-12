@@ -48,3 +48,5 @@ Used when examining relationships between continuous variables or proportions of
 
 - **$R^2$ (Coefficient of Determination)**: Percentage of variance in the outcome variable explained by the model.
 - **[[Eta-Squared]] ($\eta^2$) / Partial $\eta^2$**: Percentage of total variance explained by a factor in [[ANOVA]] settings.
+
+A rate difference computed inside groups of similar rows, then averaged, is a [[Within-Stratum Difference]].

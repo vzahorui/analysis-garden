@@ -22,3 +22,4 @@ aliases:
 
 ### Classification
 - [[Cross-Entropy]] — Measures distance between probability distributions.
+- [[Probability Calibration]]: a score of $p$ lines up with the rate of positive labels.

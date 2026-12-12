@@ -41,6 +41,9 @@ The hyperparameter $\alpha$ determines the step magnitude along the negative gra
 |**Too Large**|Overshoots the local minimum|Divergence or oscillation around the minimum|
 |**Too Small**|Very small step sizes|Slow convergence; risks getting stuck in local minima or saddle points|
 |**Optimal**|Smooth decrease toward the minimum|Efficient convergence in reasonable time|
+
+The table treats $\alpha$ as a constant chosen before training. A [[Learning Rate Schedules|schedule]] replaces that constant with a step size $\eta_t$ that changes with the iteration $t$.
+
 ## Main Variants
 
 * **Batch Gradient Descent**: Computes gradient over the entire dataset per step. Deterministic and smooth trajectory, but computationally expensive and slow for large datasets.

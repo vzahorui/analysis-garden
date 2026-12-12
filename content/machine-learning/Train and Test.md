@@ -1,6 +1,8 @@
 ---
 tags:
   - ML
+aliases:
+  - cross-validation
 ---
 In [[Machine Learning Concepts|Machine Learning]], the ultimate goal is to build a model that **generalizes well to unseen data**: meaning it performs accurately on new data, not just the data it learned from.
 
@@ -15,7 +17,7 @@ When building a model, the original dataset is typically split into two primary 
 
 ### The Validation Set
 
-If you evaluate different models or tune hyperparameters (like learning rates or tree depth) using the **test set**, the test set indirectly influences training, leading to **data leakage**. To avoid this, a three-way split is often used:
+If you evaluate different models or tune hyperparameters (like learning rates or [[Tree-Based Algorithms|tree]] depth) using the **test set**, the test set indirectly influences training, leading to **data leakage**. To avoid this, a three-way split is often used:
 - **Train Set:** Trains the model.
 - **Validation Set:** Used to compare models and fine-tune hyperparameters.
 - **Test Set:** Used strictly once at the end to e valuate final performance.
@@ -33,19 +35,27 @@ The most common technique is **$K$-Fold Cross-Validation**:
 4. Calculate the average score across all $K$ iterations to get a stable performance metric.
 ### Common Types of Cross-Validation
 
-- **Stratified $K$-Fold:** Ensures class distribution (e.g., 80% class A, 20% class B) is identical in every fold: essential for imbalanced datasets.
-- **Time-Series Split:** Respects chronological order so future data is never used to predict past data.
+- **[[Within-Stratum Difference|Stratified]] $K$-Fold:** Ensures class distribution (e.g., 80% class A, 20% class B) is identical in every fold: essential for imbalanced datasets. If a random cut would leave the test set with a different class mix, `StratifiedKFold` keeps those ratios across the splits.
 - **Leave-One-Out (LOOCV):** Uses $K = N$ (where $N$ is total sample size). High computational cost, but useful for tiny datasets.
 - **ShuffleSplit**: by specifying a fracture from the dataset and number of draws the algorithm takes validation samples and put them back into the main dataset, and then repeats the process agains as many times as specified. Same examples can appear in different validations sets.
-- **Group K-fold**: Used in datasets where multiple observations belong to the same underlying entity or group. Prevents data leakage between the training and validation sets by keeping groups in the same subset. 
+- **Group K-fold**: Used in datasets where multiple observations belong to the same underlying entity or group. Prevents data leakage between the training and validation sets by keeping groups in the same subset.
+- **Time-Series Split:** Respects chronological order so future data is never used to predict past data.
+
+### Check on Later Trials
+
+Fit and tune on earlier rows. Keep later rows out of every choice. When the label takes time to mature, leave a gap, because labels in the gap are still unknown at the time the later rows would be scored, and a long label window can overlap those later rows. Record the fitted artifacts, then score the later rows once.
+
+### Out-of-Fold Calibration
+
+A [[Probability Calibration|calibrator]] is a level map from raw scores to probabilities. Fit that map on a held-out set, or on out-of-fold scores, so each score comes from a model that did not train on that row. Training scores from the rows the model just fit are overconfident, and a map fit on them misstates the probabilities on new rows.
 
 ## Sizing the Split
 
 ### Validation Size and Confidence Intervals
 
-Each validation fold (or holdout validation / test set) is an **estimation sample** for the scoring metric. If that sample is tiny, fold scores wobble and score differences are hard to trust. Use CIs and fold SD here for **sizing and stability**, not as a formal way to declare a winning model: ranking under noise belongs in [[Model Selection#Comparing Many Models|Model Selection]].
+Each validation fold (or holdout validation / test set) is an **estimation sample** for the scoring metric. If that sample is tiny, fold scores wobble and score differences are hard to trust. Use confidence intervals (CIs) and fold standard deviation here for **sizing and stability**, not as a formal way to declare a winning model: ranking under noise belongs in [[Model Selection#Comparing Many Models|Model Selection]].
 
-For [[Classification Metrics#Accuracy]] (or any success/failure rate) on independent rows, treat the score as a binomial proportion $\hat{p}$ with evaluation size $n_{\mathrm{val}}$ (rows in that validation fold or holdout). The usual [[Wald Interval]] ([[Confidence Interval]]) uses the [[Sampling Distribution|standard error]]:
+For [[Classification Metrics#Accuracy|accuracy]] (or any success/failure rate) on independent rows, treat the score as a binomial proportion $\hat{p}$ with evaluation size $n_{\mathrm{val}}$ (rows in that validation fold or holdout). The usual [[Wald Interval]] ([[Confidence Interval]]) uses the [[Sampling Distribution|standard error]]:
 
 $$\mathrm{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n_{\mathrm{val}}}}$$
 
@@ -72,8 +82,8 @@ Heuristics at 95% ($z \approx 1.96$, $p = 0.5$):
 ### Caveats
 
 - When the empirical proportion is $\hat{p} = 0$ or $\hat{p} = 1$ (every validation row wrong, or every row correct), the [[Wald Interval|Wald]] SE is zero and the interval collapses to a point even though uncertainty remains. Prefer a [[Wilson Score Interval]]: it centers the CI using an adjusted proportion that pulls extreme $\hat{p}$ toward $1/2$, so the interval stays wide and better covered near the boundaries. For an exact binomial CI, use [[Clopper-Pearson Interval]] (invert binomial tests) rather than the normal approximation.
-- When the metric is not a simple proportion (F1, AUC, etc.), the sizing formula above is only a rough guide for how large $n_{\mathrm{val}}$ needs to be. Report uncertainty with [[Bootstrapping|bootstrap]] CIs or a metric-specific variance estimator instead.
-- In $K$-fold, each fold validates on about $N/K$ rows. Size folds so **per-fold** $n_{\mathrm{val}}$ is large enough for useful precision. The average CV score is stabler than a single fold, but folds are **dependent**: their training sets overlap heavily, so fold scores are not i.i.d. samples. Reporting the CV mean together with the **standard deviation of the $K$ fold scores** is a useful **descriptive** picture of fold-to-fold variability; it is not a calibrated [[Confidence Interval]] that assumes independent folds. For interval estimates that respect dependence, prefer nested CV or [[Bootstrapping|bootstrap]] schemes.
+- When the metric is not a simple proportion ([[Classification Metrics#F1-Score|F1]], [[AUC]], etc.), the sizing formula above is only a rough guide for how large $n_{\mathrm{val}}$ needs to be. Report uncertainty with [[Bootstrapping|bootstrap]] CIs or a metric-specific variance estimator instead.
+- In $K$-fold, each fold validates on about $N/K$ rows. Size folds so **per-fold** $n_{\mathrm{val}}$ is large enough for useful precision. The average CV score is stabler than a single fold, but folds are **dependent:** their training sets overlap heavily, so fold scores are not i.i.d. samples. Reporting the CV mean together with the **standard deviation of the $K$ fold scores** is a useful **descriptive** picture of fold-to-fold variability; it is not a calibrated [[Confidence Interval]] that assumes independent folds. For interval estimates that respect dependence, prefer nested CV or [[Bootstrapping|bootstrap]] schemes.
 - If stakeholders care about the final reported number, size the held-out **test** set for a reportable CI as well.
 - Narrowing a CI sizes how precisely you know *one* score. Deciding whether one model beats another under sampling noise is a [[Model Selection#Comparing Many Models|Model Selection]] problem (with [[Power Analysis]] when you plan for a minimum detectable difference).
 
@@ -121,6 +131,10 @@ Multiple rows can originate from the same subject, user, or device (e.g., multip
 
 Use **`GroupKFold`** or **`GroupShuffleSplit`** to ensure all samples from a single subject/group stay strictly in either the training or validation fold.
 
+#### Features Known at the Scoring Day
+
+When a row is scored on a fixed day, every feature has to be knowable on that day. Events after the cutoff must leave the features unchanged. If a source arrives only after a delay, training rows should be built with that same delay, so the fit sees what scoring will see. A short lookback before the scoring day is allowed only when that lookback is already known at scoring time.
+
 ### Train-Test Distribution Shift (Data Drift)
 
 If the distributions of input features ($X$) or targets ($y$) in the test set differ from the training set, a model tuned on the training data will underperform on the test set.
@@ -133,7 +147,5 @@ If the distributions of input features ($X$) or targets ($y$) in the test set di
     - Unsupervised learning (via [[Principal Component Analysis|PCA]] and visualizing a [[Scatter Plot]] in 2D to see if the datapoints belonging from train and test form separate clusters. 
 - **Check Strategy for Splitting:**
     - **Random Split on Time-Dependent Data:** If data has a temporal component (e.g., stock prices, user behavior over time) and you used a random split, the model used future data to predict the past during CV.
-     Switch to **Time-Series Split** (`TimeSeriesSplit`) or chronological train-test splits.
-    - **Class Imbalance:** If the test set has a significantly different class distribution than the training set.
-     Use **Stratified $K$-Fold** (`StratifiedKFold`) to maintain class ratios consistently across all splits.
+     Switch to **Time-Series Split** (`TimeSeriesSplit`) or chronological train-test splits. When the label takes time to mature, use [[#Check on Later Trials]].
 

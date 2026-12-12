@@ -44,6 +44,7 @@ See more detailed notes:
 * [[Kendall Correlation]]
 * [[Hexbin Plot]]
 * [[KDE Plot#2D KDE]]
+* [[Within-Stratum Difference]]
 
 # Phase 4: Multivariate Analysis
 

@@ -18,6 +18,8 @@ In sample statistical estimation or machine learning training with $n$ observati
 
 $$\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2$$
 
+When the prediction is a probability and the label is 0 or 1, the same average is the [[Brier Score]].
+
 # Core Applications & Interpretations
 
 ## Loss Function & Metric

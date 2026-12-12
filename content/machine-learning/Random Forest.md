@@ -22,8 +22,7 @@ When splitting a node inside any individual tree, the algorithm does not evaluat
 
 ### Full Tree Growth
 
-EAch tree is grown deep to its maximum limit (or until a minimum leaf size is reached) **without pruning**. Individual trees have high variance and overfit their specific bootstrap sample, but they are decorrelated from one another.
-    
+Each tree is grown deep to its maximum limit (or until a minimum leaf size is reached) **without** classical pruning. Individual trees have high variance and overfit their specific bootstrap sample, but they are decorrelated from one another. Bagging and random feature subsets are the main regularizers here; the shared pruning / capacity story is in [[Regularization of Tree-Based Models]].
 ### Aggregation (Voting / Averaging)
  
  To make a prediction for a new data point, the input is passed through all $T$ trees:
@@ -58,7 +57,7 @@ Random Forest provides two main ways to measure feature importance:
 |---|---|---|
 |`n_estimators`|Number of trees in the forest.|Higher is generally better (stabilizes predictions), but increases computation time. Diminishing returns occur beyond 100–500 trees.|
 |`max_features`|Size of the random feature subset evaluated at each split.|Lowering $m$ decorrelates trees further (reduces variance), but may increase individual tree error (increases bias).|
-|`max_depth`|Maximum depth allowed for individual trees.|Restricts tree size. Usually left unrestricted or set high, as bagging inherently prevents overfitting.|
+|`max_depth`|Maximum depth allowed for individual trees.|Restricts tree size. Usually left unrestricted or set high, as bagging inherently prevents overfitting (see [[Regularization of Tree-Based Models]]).|
 |`min_samples_leaf`|Minimum number of samples required at a terminal node.|Higher values smooth predictions and reduce variance in noisy datasets.|
 |`bootstrap`|Whether to use bootstrap samples or the full dataset.|Setting to `False` uses the full dataset for every tree (similar to Extra Trees).|
 

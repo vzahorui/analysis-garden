@@ -5,3 +5,5 @@ aliases:
   - Decision Making
   - decision making
 ---
+* [[Confirmation Bias]]
+

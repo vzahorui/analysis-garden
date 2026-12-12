@@ -69,6 +69,8 @@ Commonly used in deep learning models to constrain capacity during training.
 - **DropConnect:** Similar to Dropout, but sets individual weight connections to zero rather than entire node activations.
 - **Early Stopping:** Monitors performance on a validation set and stops training as soon as validation loss begins to increase, preventing the model from fitting late-stage noise.
 
+For [[Tree-Based Algorithms|decision trees]] and forests, capacity is controlled by growth limits, pruning, and ensemble design rather than weight norms alone: see [[Regularization of Tree-Based Models]].
+
 ## Data & Implicit Regularization
 
 These methods regularize the [[Neural Network]] implicitly by introducing variance or constraints into the data pipeline or optimization path.

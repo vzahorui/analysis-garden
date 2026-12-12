@@ -6,7 +6,7 @@ aliases:
   - Wilson CI
   - score interval
 ---
-The **Wilson score interval** is a [[Confidence Interval]] for a binomial proportion $\hat{p} = x/n$ obtained by inverting the normal score test for $H_0: p = p_0$, rather than plugging $\hat{p}$ into a Wald SE.
+The **Wilson score interval** is a [[Confidence Interval]] for a binomial proportion $\hat{p} = x/n$ obtained by inverting the normal score [[Hypothesis Testing|hypothesis test]] for $H_0: p = p_0$, rather than plugging $\hat{p}$ into a Wald SE.
 
 Let $z = z_{1-\alpha/2}$. One closed form is:
 

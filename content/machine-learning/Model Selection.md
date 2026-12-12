@@ -22,7 +22,7 @@ Start with a simple, highly interpretable model (e.g., Linear Regression or a de
 ### Step 2: Algorithm Screening
 Create diverse models from different families which can be applied to a problem at hand (often on the order of ten candidates, including a [[Dummy Estimators|dummy]] baseline):
 * [[Linear Models]] / [[Regularization|Regularized]] Models (High Bias, Low Variance baseline)
-* [[Tree-Based Algorithms]] ([[Random Forest]], XGBoost, LightGBM)
+* [[Tree-Based Algorithms]] ([[Random Forest]], XGBoost, [[LightGBM]])
 * [[Neural Network|Neural Networks]] / Specialized architectures
 
 Screening many models creates ranking noise: finish with [[#Comparing Many Models]] when differences matter.

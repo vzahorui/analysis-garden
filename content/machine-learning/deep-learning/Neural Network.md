@@ -75,7 +75,7 @@ Training is a loop:
 3. **[[Backpropagation]]**: chain-rule [[Derivative#Gradient|gradients]] of the loss w.r.t. weights.
 4. **Update**: nudge parameters with [[Gradient Descent]] (usually mini-batch SGD).
 
-Optimizer variants, learning-rate behavior, and batch choices stay in [[Gradient Descent]].
+Batch choices stay in [[Gradient Descent]]. Optimizer variants stay in [[Adaptive Optimizers]]. Step-size schedules stay in [[Learning Rate Schedules]].
 
 # When It Shines
 
@@ -85,7 +85,7 @@ Optimizer variants, learning-rate behavior, and batch choices stay in [[Gradient
 
 # Limits and Tradeoffs
 
-- **Data hunger**: on small tabular sets ($\le 10{,}000$ rows), gradient-boosted trees (e.g. XGBoost) usually win out of the box.
+- **Data hunger**: on small tabular sets ($\le 10{,}000$ rows), [[Gradient Boosted Trees|gradient-boosted trees]] (e.g. XGBoost) usually win out of the box.
 - **Opacity**: harder to explain than [[Tree-Based Algorithms|decision trees]] or linear coefficients; [[SHAP]] and similar tools only approximate.
 - **Compute**: deep models want accelerators and careful [[Regularization|regularization]] (dropout, weight decay), plus many architecture and hyperparameter choices.
 

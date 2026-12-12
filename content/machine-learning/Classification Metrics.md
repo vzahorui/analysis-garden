@@ -52,7 +52,8 @@ $$\text{F1} = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precisio
 
 * [[ROC Curve]] allows you to tune the threshold to balance between false positive rate and recall.
     * [[AUC]] as a derived metric from [[ROC Curve]] allows you to evaluate the model under every possible threshold value, and is an indicator of how good the model is (compared to others).
-* [[Precision-Recall AUC]] as a better alternative of [[AUC]] for imbalanced data. 
+* [[Precision-Recall AUC]] as a better alternative of [[AUC]] for imbalanced data.
+* A score that is used as a probability is checked with [[Probability Calibration]]. 
 # Handling Multiclass Evaluation: Macro vs Micro Averaging
 
 In multiclass classification ($K > 2$), metrics like Precision, Recall, and F1 are computed for each individual class $k$. To summarize model performance into a single number, aggregation strategies are used.

@@ -5,6 +5,7 @@ aliases:
   - differentiability
   - differentiable
   - gradient
+  - gradients
 ---
 At its core, a **derivative** measures the **instantaneous rate of change** of a function—it tells you how much the output of a function ($y$) changes when you make a tiny, infinitesimal change to its input ($x$).
 

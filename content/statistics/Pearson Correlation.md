@@ -30,7 +30,7 @@ Where:
 Pearson correlation requires specific data conditions to produce valid results:
 1. **Interval or Ratio Scale:** Both variables must be continuous quantitative measurements.
 2. **Linearity:** The relationship between $X$ and $Y$ must be a straight line (check with a scatter plot).
-3. [[Normality]]: Both variables should follow an approximately normal distribution.
+3. [[Normal Distribution|Normality]]: Both variables should follow an approximately normal distribution.
 4. **No Significant Outliers:** Outliers can drastically distort $r$ toward or away from zero.
 5. **Homoscedasticity:** The variance of data points around the line of best fit should be roughly constant across all values of $X$.
 ## Critical Pitfalls & Caveats

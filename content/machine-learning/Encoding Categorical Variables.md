@@ -55,7 +55,7 @@ Combines ordinal encoding with binary digits to create a compact representations
 | ------------------- | ------------- | --------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | **Ordinal**         | Ordinal       | Low to High     | [[Tree-Based Algorithms]]                                                          | Imposes false order if data is nominal                |
 | **One-Hot**         | Nominal       | Low ($< 15$)    | [[Linear Models]], [[Support Vector Machine\|SVM]], [[Neural Network\|NN]]s, Trees | Matrix explosion on high cardinality                  |
-| **Target**          | Nominal       | High ($> 15$)   | [[Tree-Based Algorithms]] (XGBoost, LightGBM)                                      | High risk of data leakage / overfitting               |
+| **Target**          | Nominal       | High ($> 15$)   | [[Tree-Based Algorithms]] (XGBoost, [[LightGBM]])                                      | High risk of data leakage / overfitting               |
 | **Frequency**       | Nominal       | Medium to High  | Any algorithm                                                                      | Collision when different classes have equal frequency |
 | **Binary**          | Nominal       | Medium to High  | [[Linear Models]], [[Neural Network\|NN]]s                                         | Loss of direct feature interpretability               |
 

@@ -80,6 +80,8 @@ $$\theta_{t+1} = (1 - \eta\lambda) \theta_t - \frac{\eta}{\sqrt{\hat{v}_t} + \ep
 
 - **Pros:** Restores true weight decay behavior and usually better generalization in [[Deep Learning Concepts|Deep Learning]] (standard in [[Transformer]] architectures like ViT and [[LLM]]s).
 
+On long runs, $\eta$ often comes from a [[Learning Rate Schedules|cosine annealing]] schedule. The moments and the factor $(1 - \eta\lambda)$ keep the formula above. The schedule changes the value of $\eta$ at step $t$, which shortens the adaptive step and weakens the decay pull $\eta\lambda$ together.
+
 ## Why First Moment = Direction, Second Moment = Magnitude
 
 The terminology comes from probability theory and physics, where moments describe the shape of a set of values or a distribution:

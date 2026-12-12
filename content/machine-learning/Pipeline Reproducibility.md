@@ -17,7 +17,7 @@ Also export indices corresponding to train/validation/test datasets. When the fu
 Many learners redraw data inside fitting:
 
 * **Bootstrap / bagging**: resample observations with replacement for each base learner (as in [[Random Forest]]).
-* **Feature subsampling**: random subsets of columns per tree, per split, or per boosting round.
+* **Feature subsampling**: random subsets of columns per tree, per split, or per [[Gradient Boosted Trees|boosting]] round.
 * **Mini-batches and data order**: SGD-style optimizers ([[Gradient Descent]]) shuffle rows each epoch unless told not to.
 
 Each of these streams needs a controlled RNG (or a single shared random state on the estimator) if you want bit-stable or at least fold-stable comparisons.

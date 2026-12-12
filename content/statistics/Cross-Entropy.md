@@ -2,6 +2,8 @@
 tags:
   - ML
   - statistics
+aliases:
+  - log-loss
 ---
 Cross-entropy measures the difference between two [[Probability Distributions]]: a target distribution $p$ (the ground truth) and an estimated distribution $q$ (the model's prediction).
 

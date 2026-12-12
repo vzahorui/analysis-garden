@@ -18,7 +18,7 @@ While [[Statististical Concepts|Statistics]] and [[Machine Learning Concepts|Mac
 To understand the practical difference, consider how both fields handle a problem like estimating housing prices:
 
 - **The Statistical Approach:** Focuses on _how_ individual factors impact price. You might fit a [[Linear Regression]] model to answer: _"Holding all else constant, how much does an extra bedroom increase home value, and is that effect statistically significant ($p < 0.05$)?"_
-- **The Machine Learning Approach:** Focuses on predicting the exact price of a new house as accurately as possible. You might train a Gradient Boosted Tree or [[Neural Network]] to answer: _"What is the precise market value of this property?"_ The model may use thousands of complex non-linear feature interactions without needing an explicit algebraic formula for how each feature contributes.
+- **The Machine Learning Approach:** Focuses on predicting the exact price of a new house as accurately as possible. You might train a [[Gradient Boosted Trees|Gradient Boosted Tree]] or [[Neural Network]] to answer: _"What is the precise market value of this property?"_ The model may use thousands of complex non-linear feature interactions without needing an explicit algebraic formula for how each feature contributes.
 
 ## How They Complement Each Other
 

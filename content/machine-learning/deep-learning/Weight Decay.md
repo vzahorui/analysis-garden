@@ -52,6 +52,8 @@ $$\theta_{t+1} = (1 - \eta\lambda) \theta_t - \frac{\eta}{\sqrt{\hat{v}_t} + \ep
 
 Uniform relative shrinkage across parameters, independent of the adaptive denominator.
 
+A [[Learning Rate Schedules|schedule]] can lower $\eta$ from step to step. A smaller $\eta$ moves the factor $(1 - \eta\lambda)$ closer to $1$, so that step decays the weights by a smaller fraction.
+
 #### Which Is Better
 
 A large gradient lets a weight move quickly. Movement is not the same as regularization.
